@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bulk Kontak ke VCF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">Mass Contact Saver - by Salman Ravi A.</p>
+      <h1>Simpan kontak massal menjadi file <span>.vcf</span></h1>
+      <p class="lead">
+        Pilih platform yang ingin dipakai, lalu masukkan data kontak secara massal sesuai field platform tersebut.
+        Sistem akan menggabungkan nama kontak berdasarkan urutan field aktif lalu mengunduh semua kontak menjadi satu file VCF. Pindahkan file VCF ke HP lalu buka dengan aplikasi Kontak.
+      </p>
+    </section>
+
+    <section class="panel grid">
+      <div class="card">
+        <div class="card-head">
+          <h2>Pilih Platform</h2>
+          <p>Pilih platform sesuai divisi lalu isi field yang sesuai.</p>
+        </div>
+
+        <div class="platform-switcher" role="tablist" aria-label="Pilih platform">
+          <button class="platform-btn" type="button" data-platform="shopee">Shopee</button>
+          <button class="platform-btn" type="button" data-platform="tiktok">TikTok</button>
+          <button class="platform-btn" type="button" data-platform="youtube">YouTube</button>
+        </div>
+
+        <div id="fieldContainer" class="columns"></div>
+
+        <div id="platformHint" class="hint"></div>
+
+        <label class="label" for="nameSeparator">Pemisah nama kontak</label>
+        <select id="nameSeparator" class="input">
+          <option value=" - " selected>Strip ( - )</option>
+          <option value=" | ">Garis vertikal ( | )</option>
+          <option value=" / ">Slash ( / )</option>
+          <option value=", ">Koma (,)</option>
+          <option value=" ">Spasi</option>
+        </select>
+
+        <div class="actions">
+          <button id="previewBtn" class="btn secondary" type="button">Preview kontak</button>
+          <button id="downloadBtn" class="btn primary" type="button">Download VCF</button>
+        </div>
+
+        <label class="label" for="filename">Nama file</label>
+        <input id="filename" class="input" type="text" value="kontak-salman.vcf">
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Hasil & Preview</h2>
+          <p>Nama kontak akan digabung otomatis sesuai platform.</p>
+        </div>
+
+        <div class="formula">
+          <span>Format nama:</span>
+          <code id="nameFormatPreview">username | program | kategori | nama CM</code>
+        </div>
+
+        <div class="stats" id="stats">
+          <div class="stat">
+            <strong id="totalValid">0</strong>
+            <span>Kontak valid</span>
+          </div>
+          <div class="stat">
+            <strong id="totalInvalid">0</strong>
+            <span>Baris bermasalah</span>
+          </div>
+        </div>
+
+        <div id="message" class="message info">Pilih platform lalu klik preview untuk memeriksa data sebelum diunduh.</div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama kontak</th>
+                <th>Nomor HP</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="previewBody">
+              <tr>
+                <td colspan="4" class="empty">Belum ada preview.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
