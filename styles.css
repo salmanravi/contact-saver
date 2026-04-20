@@ -1,7 +1,7 @@
 :root {
   --bg: #fff0f0;
-  --panel: rgba(255, 235, 235, 0.95);
-  --panel-strong: #ffe5e5;
+  --panel: rgba(245, 235, 235, 0.95);
+  --panel-strong: #ffeeee;
 
   --text: #2b0d0d;
   --muted: #8a4a4a;
@@ -150,6 +150,7 @@ body {
   font-weight: 800;
   cursor: pointer;
   transition: transform 180ms ease, background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+transition: 0.3s;
 }
 
 .platform-btn:hover {
@@ -161,6 +162,7 @@ body {
   color: #fff;
   box-shadow: 0 14px 28px rgba(200, 90, 46, 0.24);
   border-color: transparent;
+transition: 0.2s;
 }
 
 .mini-area {

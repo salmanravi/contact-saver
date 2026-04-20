@@ -74,6 +74,16 @@ function escapeVcfText(value) {
     .replace(/;/g, "\\;");
 }
 
+function buildStructuredName(name) {
+  const trimmed = name.trim();
+  const safeName = escapeVcfText(trimmed);
+
+  return {
+    formatted: safeName,
+    structured: `${safeName};;;;`
+  };
+}
+
 function getNameSeparator() {
   return nameSeparatorInput.value;
 }
@@ -233,18 +243,19 @@ function buildVcf(records) {
   return records
     .filter((item) => item.isValid)
     .map((item) => {
-      const safeName = escapeVcfText(item.name);
+      const nameParts = buildStructuredName(item.name);
       const safePhone = escapeVcfText(item.phone);
 
       return [
         "BEGIN:VCARD",
         "VERSION:3.0",
-        `FN:${safeName}`,
+        `N:${nameParts.structured}`,
+        `FN:${nameParts.formatted}`,
         `TEL;TYPE=CELL:${safePhone}`,
         "END:VCARD"
       ].join("\r\n");
     })
-    .join("\r\n");
+    .join("\r\n\r\n") + "\r\n";
 }
 
 function ensureFilename(name) {
